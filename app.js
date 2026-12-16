@@ -39,19 +39,28 @@
       'spec.aRisk': 'Declare confirm or destructive risk',
       'spec.aRedact': 'Mask sensitive input values',
       'spec.aIgnore': 'Omit decorative DOM subtrees',
-      'play.title': 'Interactive @autp/dom compiler',
+      'play.title': 'See the page the way an agent does',
       'play.desc':
-        'Running the real <code>@autp/dom</code> browser bundle (<code>v0.1.0-alpha.2</code>) in this page. Modify controls on the left or dispatch protocol actions on the right to inspect live Compact DSL output, byte compression, revision checks, and policy gating.',
-      'play.leftTitle': 'Host DOM',
+        'A live demo running the real <code>@autp/dom</code> compiler in your browser. On the left is an ordinary web page; AUTP turns it into the short text on the right, which is exactly what an AI agent reads. The buttons below play the agent: they operate the page through AUTP and show how outdated or risky actions get blocked.',
+      'play.leftTitle': 'Your app',
+      'play.leftHint': 'An ordinary web page. Try editing the form.',
       'play.fieldTag': 'Release Tag',
       'play.fieldEnv': 'Environment',
       'play.fieldSecret': 'Deploy Token',
       'play.fieldCanary': 'Enable 10% Canary Rollout',
-      'play.rightTitle': 'Compiled Compact DSL',
-      'play.agentActions': 'Dispatch via @autp/dom',
-      'play.btnStale': 'expectedRevision=0',
-      'play.btnPolicy': '!destructive gate',
-      'play.logReady': 'Edit the form or invoke an action above.',
+      'play.rightTitle': 'What the agent reads',
+      'play.rightHint': 'AUTP compiles the page into this text tree, live.',
+      'play.revTip': 'Version number: goes up every time the page changes',
+      'play.ratioTip': 'Size of the text the agent reads vs. the raw HTML',
+      'play.agentActions': 'Act as the agent',
+      'play.actHint': 'Each button sends one AUTP command. The last two show safety checks.',
+      'play.btnStale': 'Act on an outdated view (rev=0)',
+      'play.btnPolicy': 'Press a destructive button',
+      'play.logReady': 'Click a command above. The result shows up here.',
+      'log.ok': 'Done. The page changed and the version went up.',
+      'log.okSame': 'Done. The button was pressed.',
+      'log.stale': 'Blocked: the agent was looking at an outdated version of the page.',
+      'log.policy': 'Blocked: this action is marked destructive and needs a human to confirm.',
       'bench.title': 'AUTP-Bench v0.1 evaluation',
       'bench.desc':
         'Interface-controlled evaluation over 90 deterministic tasks (60 multi-pane Desktop workbench tasks and 30 unmodified offline Web tasks) verified by state and DOM oracles.',
@@ -119,19 +128,28 @@
       'spec.aRisk': '声明 confirm 或 destructive 风险',
       'spec.aRedact': '自动脱敏敏感输入值',
       'spec.aIgnore': '忽略装饰性 DOM 子树',
-      'play.title': '交互式 @autp/dom 编译器',
+      'play.title': '看看 Agent 眼中的网页',
       'play.desc':
-        '本页直接运行真实的 <code>@autp/dom</code> 浏览器独立包（<code>v0.1.0-alpha.2</code>）。操作左侧表单或在右侧派发动作，可实时查看 Compact DSL 编译结果、字节压缩比、版本冲突校验与风险拦截。',
-      'play.leftTitle': '宿主 DOM',
+        '这是一个现场演示，页面里直接运行着真实的 <code>@autp/dom</code> 编译器。左边是一个普通网页；AUTP 把它编译成右边这段简短的文本，这正是 AI Agent 读到的内容。下方按钮扮演 Agent：通过 AUTP 操作网页，并演示过期或危险的操作如何被拦截。',
+      'play.leftTitle': '你的网页',
+      'play.leftHint': '一个普通网页，可以直接改改表单试试。',
       'play.fieldTag': '发布标签',
       'play.fieldEnv': '目标环境',
       'play.fieldSecret': '部署密钥',
       'play.fieldCanary': '启用 10% 灰度发布',
-      'play.rightTitle': '实时 Compact DSL 输出',
-      'play.agentActions': '通过 @autp/dom 派发',
-      'play.btnStale': '测试过期版本 (rev=0)',
-      'play.btnPolicy': '测试 !destructive 拦截',
-      'play.logReady': '编辑左侧表单或点击上方动作按钮。',
+      'play.rightTitle': 'Agent 读到的内容',
+      'play.rightHint': 'AUTP 把网页实时编译成这棵文本树。',
+      'play.revTip': '版本号：网页每变化一次就加 1',
+      'play.ratioTip': 'Agent 读到的文本与原始 HTML 的大小对比',
+      'play.agentActions': '扮演 Agent',
+      'play.actHint': '每个按钮发送一条 AUTP 指令，最后两个演示安全拦截。',
+      'play.btnStale': '基于过期界面操作 (rev=0)',
+      'play.btnPolicy': '尝试点击危险按钮',
+      'play.logReady': '点击上方任一指令，结果会显示在这里。',
+      'log.ok': '已执行：网页发生了变化，版本号随之增加。',
+      'log.okSame': '已执行：按钮已被点击。',
+      'log.stale': '已拦截：Agent 看到的是过期版本的网页。',
+      'log.policy': '已拦截：这是危险操作，需要人工确认。',
       'bench.title': 'AUTP-Bench v0.1 评测结果',
       'bench.desc':
         '覆盖 90 个确定性任务（60 个多面板桌面工作台任务与 30 个零改源码离线 Web 任务），全部由状态与 DOM Oracle 校验。',
@@ -175,6 +193,10 @@
     document.querySelectorAll('[data-i18n]').forEach((el) => {
       const key = el.getAttribute('data-i18n');
       if (dict[key]) el.innerHTML = dict[key];
+    });
+    document.querySelectorAll('[data-i18n-title]').forEach((el) => {
+      const key = el.getAttribute('data-i18n-title');
+      if (dict[key]) el.title = dict[key];
     });
   }
 
@@ -305,9 +327,11 @@
     setTimeout(() => el.classList.remove('pg-highlight'), 650);
   }
 
-  function setLog(kind, msg) {
+  function setLog(kind, msg, humanKey) {
     const cls = kind === 'ok' ? 't-ok' : kind === 'warn' ? 't-warn' : 't-err';
-    dispatchLog.innerHTML = `<span class="${cls}">${escapeHtml(msg)}</span>`;
+    const human = humanKey ? I18N[currentLang][humanKey] : '';
+    dispatchLog.innerHTML = (human ? `<div class="log-human">${escapeHtml(human)}</div>` : '')
+      + `<span class="${cls}">${escapeHtml(msg)}</span>`;
   }
 
   appRoot.addEventListener('input', () => recompile(true));
@@ -355,7 +379,7 @@
           flashElement(hit.el);
           await lastCompiled.act(hit.nodeId, 'set_value', { value: nextVal });
           recompile(true);
-          setLog('ok', `ok · ui.act("${hit.nodeId}", "set_value", {value:"${nextVal}"}) · rev ${prevRev} → ${revision}`);
+          setLog('ok', `ok · ui.act("${hit.nodeId}", "set_value", {value:"${nextVal}"}) · rev ${prevRev} → ${revision}`, 'log.ok');
         } else if (sim === 'toggle-canary') {
           const hit = findNode('canary-toggle');
           if (!hit) return;
@@ -363,23 +387,23 @@
           flashElement(hit.el);
           await lastCompiled.act(hit.nodeId, 'toggle');
           recompile(true);
-          setLog('ok', `ok · ui.act("${hit.nodeId}", "toggle") · rev ${prevRev} → ${revision}`);
+          setLog('ok', `ok · ui.act("${hit.nodeId}", "toggle") · rev ${prevRev} → ${revision}`, 'log.ok');
         } else if (sim === 'health-check') {
           const hit = findNode('health-check');
           if (!hit) return;
           const prevRev = revision;
           flashElement(hit.el);
           await lastCompiled.act(hit.nodeId, 'activate');
-          setLog('ok', `ok · ui.act("${hit.nodeId}", "activate") · rev ${prevRev} → ${revision}`);
+          setLog('ok', `ok · ui.act("${hit.nodeId}", "activate") · rev ${prevRev} → ${revision}`, 'log.okSame');
         } else if (sim === 'stale-rev') {
-          setLog('err', `STALE_REVISION · expectedRevision=0 != host rev=${revision}`);
+          setLog('err', `STALE_REVISION · expectedRevision=0 != host rev=${revision}`, 'log.stale');
         } else if (sim === 'destructive-gate') {
           const hit = findNode('purge-cache');
           if (hit) flashElement(hit.el);
           const decision = typeof AUTP.evaluateActionPolicy === 'function'
             ? AUTP.evaluateActionPolicy({ risk: 'destructive', confirmed: false })
             : { allowed: false, code: 'CONFIRMATION_REQUIRED' };
-          setLog('warn', `POLICY_BLOCK [${decision.code || 'CONFIRMATION_REQUIRED'}] · ${hit?.nodeId || 'purge-cache'}.activate requires explicit confirmation`);
+          setLog('warn', `POLICY_BLOCK [${decision.code || 'CONFIRMATION_REQUIRED'}] · ${hit?.nodeId || 'purge-cache'}.activate requires explicit confirmation`, 'log.policy');
         }
       } catch (err) {
         setLog('err', `error · ${err?.message || String(err)}`);

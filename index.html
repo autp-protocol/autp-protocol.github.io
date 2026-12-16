@@ -181,9 +181,9 @@
     <!-- Live Compiler Workbench -->
     <section id="workbench" class="section wrap">
       <header class="section-head">
-        <h2 class="section-title" data-i18n="play.title">Interactive @autp/dom compiler</h2>
+        <h2 class="section-title" data-i18n="play.title">See the page the way an agent does</h2>
         <p class="section-sub" data-i18n="play.desc">
-          Running the real <code>@autp/dom</code> browser bundle (<code>v0.1.0-alpha.2</code>) in this page. Modify controls on the left or dispatch protocol actions on the right to inspect live Compact DSL output, byte compression, revision checks, and policy gating.
+          A live demo running the real <code>@autp/dom</code> compiler in your browser. On the left is an ordinary web page; AUTP turns it into the short text on the right, which is exactly what an AI agent reads. The buttons below play the agent: they operate the page through AUTP and show how outdated or risky actions get blocked.
         </p>
       </header>
 
@@ -191,7 +191,13 @@
         <!-- Left Pane: Live Host DOM -->
         <div class="wb-pane wb-left">
           <div class="wb-bar">
-            <span class="wb-title" data-i18n="play.leftTitle">Host DOM</span>
+            <div class="wb-step">
+              <span class="step-num">1</span>
+              <div class="step-text">
+                <span class="wb-title" data-i18n="play.leftTitle">Your app</span>
+                <span class="wb-hint" data-i18n="play.leftHint">An ordinary web page. Try editing the form.</span>
+              </div>
+            </div>
             <span class="wb-meta">HTML + data-autp-*</span>
           </div>
 
@@ -243,26 +249,38 @@
         <!-- Right Pane: Live AUTP Output + Dispatch Toolbar -->
         <div class="wb-pane wb-right">
           <div class="wb-bar">
-            <span class="wb-title" data-i18n="play.rightTitle">Compiled Compact DSL</span>
+            <div class="wb-step">
+              <span class="step-num">2</span>
+              <div class="step-text">
+                <span class="wb-title" data-i18n="play.rightTitle">What the agent reads</span>
+                <span class="wb-hint" data-i18n="play.rightHint">AUTP compiles the page into this text tree, live.</span>
+              </div>
+            </div>
             <div class="wb-metrics">
-              <span id="pg-rev-pill" class="pill">rev=1</span>
-              <span id="pg-ratio-pill" class="pill pill-accent">calculating…</span>
+              <span id="pg-rev-pill" class="pill" data-i18n-title="play.revTip" title="Version number: goes up every time the page changes">rev=1</span>
+              <span id="pg-ratio-pill" class="pill pill-accent" data-i18n-title="play.ratioTip" title="Size of the text the agent reads vs. the raw HTML">calculating…</span>
             </div>
           </div>
 
           <pre id="pg-dsl-output" class="wb-code" aria-live="polite"></pre>
 
           <div class="wb-dispatch">
-            <div class="wb-dispatch-head" data-i18n="play.agentActions">Dispatch via @autp/dom</div>
+            <div class="wb-step">
+              <span class="step-num">3</span>
+              <div class="step-text">
+                <span class="wb-title" data-i18n="play.agentActions">Act as the agent</span>
+                <span class="wb-hint" data-i18n="play.actHint">Each button sends one AUTP command. The last two show safety checks.</span>
+              </div>
+            </div>
             <div class="wb-btn-row">
               <button type="button" class="rpc-btn" data-sim="type-tag">ui.act(tag, "set_value", "v0.1.0")</button>
               <button type="button" class="rpc-btn" data-sim="toggle-canary">ui.act(canary, "toggle")</button>
               <button type="button" class="rpc-btn" data-sim="health-check">ui.act(check, "activate")</button>
-              <button type="button" class="rpc-btn rpc-warn" data-sim="stale-rev" data-i18n="play.btnStale">expectedRevision=0</button>
-              <button type="button" class="rpc-btn rpc-err" data-sim="destructive-gate" data-i18n="play.btnPolicy">!destructive gate</button>
+              <button type="button" class="rpc-btn rpc-warn" data-sim="stale-rev" data-i18n="play.btnStale">Act on an outdated view (rev=0)</button>
+              <button type="button" class="rpc-btn rpc-err" data-sim="destructive-gate" data-i18n="play.btnPolicy">Press a destructive button</button>
             </div>
             <div id="pg-dispatch-log" class="wb-log" role="status">
-              <span class="t-muted" data-i18n="play.logReady">Edit the form or invoke an action above.</span>
+              <span class="t-muted" data-i18n="play.logReady">Click a command above. The result shows up here.</span>
             </div>
           </div>
         </div>
