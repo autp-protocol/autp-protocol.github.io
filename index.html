@@ -20,7 +20,7 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -65,14 +65,13 @@
   <main id="top">
     <!-- Hero -->
     <section class="hero">
-      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="hero-bg" aria-hidden="true">
+        <div class="hero-glow"></div>
+        <canvas class="hero-ascii"></canvas>
+      </div>
       <div class="wrap hero-inner">
-        <a href="#spec" class="badge">
-          <span class="badge-dot"></span>
-          <span data-i18n="hero.kicker">Draft v0.1 · Open specification</span>
-          <span class="badge-arrow">→</span>
-        </a>
-        <h1 class="hero-heading" data-i18n="hero.title">Beyond pixels and <span class="hl">flat tools.</span></h1>
+        <h1 class="hero-heading" data-i18n="hero.title"><span class="hl">Semantic UI trees</span><br/>for AI agents.</h1>
+        <p class="hero-tagline" data-i18n="hero.tagline">Beyond pixels and flat tools.</p>
         <p class="hero-lead" data-i18n="hero.lead">
           AUTP is an open, transport-agnostic host contract that projects a live application into a revisioned semantic UI tree. Agents inspect hierarchy on demand and dispatch node-scoped actions with declared risk classes and optimistic concurrency checks.
         </p>
@@ -83,7 +82,6 @@
 
         <div class="window hero-window">
           <div class="window-bar">
-            <span class="dots"><i></i><i></i><i></i></span>
             <span class="window-title">compact-dsl · rev=14</span>
             <span class="window-meta">~74 tok</span>
           </div>
@@ -127,7 +125,6 @@
     <!-- Specification -->
     <section id="spec" class="section wrap">
       <header class="section-head">
-        <span class="eyebrow">01 · Spec</span>
         <h2 class="section-title" data-i18n="spec.title">Five primitives and three adoption tiers</h2>
         <p class="section-sub" data-i18n="spec.sub">
           Instead of coupling agents to screenshot coordinates, raw DOM dumps, or flat tool lists detached from UI state, AUTP defines a minimal host contract that maps onto MCP, JSON-RPC 2.0, or in-process bridges.
@@ -184,7 +181,6 @@
     <!-- Live Compiler Workbench -->
     <section id="workbench" class="section wrap">
       <header class="section-head">
-        <span class="eyebrow">02 · Live compiler</span>
         <h2 class="section-title" data-i18n="play.title">Interactive @autp/dom compiler</h2>
         <p class="section-sub" data-i18n="play.desc">
           Running the real <code>@autp/dom</code> browser bundle (<code>v0.1.0-alpha.2</code>) in this page. Modify controls on the left or dispatch protocol actions on the right to inspect live Compact DSL output, byte compression, revision checks, and policy gating.
@@ -276,7 +272,6 @@
     <!-- Benchmarks -->
     <section id="benchmarks" class="section wrap">
       <header class="section-head">
-        <span class="eyebrow">03 · Benchmarks</span>
         <h2 class="section-title" data-i18n="bench.title">AUTP-Bench v0.1 evaluation</h2>
         <p class="section-sub" data-i18n="bench.desc">
           Interface-controlled evaluation over 90 deterministic tasks (60 multi-pane Desktop workbench tasks and 30 unmodified offline Web tasks) verified by state and DOM oracles.
@@ -397,7 +392,6 @@
     <!-- SDKs -->
     <section id="sdks" class="section wrap">
       <header class="section-head">
-        <span class="eyebrow">04 · SDKs</span>
         <h2 class="section-title" data-i18n="sdk.title">TypeScript, Python, and Rust implementations</h2>
         <p class="section-sub" data-i18n="sdk.sub">
           Zero-dependency core packages sharing the canonical JSON Schema (<code>ui-tree.schema.json</code>), Compact DSL serializer, tree diff, and risk policy engine.
@@ -462,7 +456,6 @@ println!(<span class="t-str">"{}"</span>, render_ui_tree_compact(&amp;indexed.ro
     <!-- Repositories & Paper -->
     <section id="paper" class="section wrap">
       <header class="section-head">
-        <span class="eyebrow">05 · Ecosystem</span>
         <h2 class="section-title" data-i18n="eco.title">Repositories and publication</h2>
       </header>
 
@@ -506,5 +499,6 @@ println!(<span class="t-str">"{}"</span>, render_ui_tree_compact(&amp;indexed.ro
 
   <script src="vendor/autp-dom.global.js"></script>
   <script src="app.js"></script>
+  <script src="hero-ascii.js"></script>
 </body>
 </html>

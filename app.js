@@ -8,8 +8,8 @@
       'nav.benchmarks': 'Benchmarks',
       'nav.sdks': 'SDKs',
       'nav.paper': 'Paper',
-      'hero.kicker': 'Draft v0.1 · Open specification',
-      'hero.title': 'Beyond pixels and <span class="hl">flat tools.</span>',
+      'hero.title': '<span class="hl">Semantic UI trees</span><br/>for AI agents.',
+      'hero.tagline': 'Beyond pixels and flat tools.',
       'hero.lead':
         'AUTP is an open, transport-agnostic host contract that projects a live application into a revisioned semantic UI tree. Agents inspect hierarchy on demand and dispatch node-scoped actions with declared risk classes and optimistic concurrency checks.',
       'hero.ctaCompiler': 'Open Live Compiler',
@@ -88,8 +88,8 @@
       'nav.benchmarks': '基准评测',
       'nav.sdks': 'SDK',
       'nav.paper': '论文',
-      'hero.kicker': 'v0.1 草案 · 开放协议规范',
-      'hero.title': '超越像素与<span class="hl">扁平工具。</span>',
+      'hero.title': '<span class="hl">语义界面树</span><br/>专为 AI Agent 设计',
+      'hero.tagline': '超越像素与扁平工具',
       'hero.lead':
         'AUTP 是一套开放、传输无关的宿主协议，将实时应用投影为带版本号的语义界面树。Agent 可按需感知层级结构，并在风险分级与乐观并发校验下执行节点级语义动作。',
       'hero.ctaCompiler': '打开实时编译器',
