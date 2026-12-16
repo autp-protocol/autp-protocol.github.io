@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -9,7 +9,15 @@
   <meta property="og:description" content="Beyond pixels and flat tools. Revisioned semantic UI trees, typed risk classes, and progressive Level 0–2 adoption." />
   <meta property="og:image" content="https://autp-protocol.github.io/assets/autp-avatar-dark.png" />
   <meta property="og:type" content="website" />
+  <meta name="color-scheme" content="dark light" />
   <link rel="icon" type="image/svg+xml" href="assets/autp-logo-dark.svg" />
+  <script>
+    (function () {
+      var t = localStorage.getItem('autp-theme');
+      if (!t) t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -40,11 +48,15 @@
       </nav>
 
       <div class="header-tools">
-        <button id="lang-toggle" class="tool-btn lang-btn" type="button" aria-label="Switch language">
-          <span class="lang-en">EN</span><span class="sep">/</span><span class="lang-zh">中文</span>
+        <button id="lang-toggle" class="icon-btn lang-btn" type="button" aria-label="Switch language">
+          <span class="lang-en">EN</span><span class="lang-zh">中</span>
         </button>
-        <a href="https://github.com/autp-protocol" target="_blank" rel="noopener" class="tool-btn">
-          GitHub ↗
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle color theme">
+          <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+        <a href="https://github.com/autp-protocol" target="_blank" rel="noopener" class="icon-btn" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>
         </a>
       </div>
     </div>
@@ -52,25 +64,28 @@
 
   <main id="top">
     <!-- Hero -->
-    <section class="hero wrap">
-      <div class="hero-left">
-        <p class="mono-kicker" data-i18n="hero.kicker">AGENT UI TREE PROTOCOL · DRAFT v0.1 · OWFa 1.0 / MIT / APACHE-2.0</p>
-        <h1 class="hero-heading" data-i18n="hero.title">Beyond pixels and flat tools.</h1>
+    <section class="hero">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="wrap hero-inner">
+        <a href="#spec" class="badge">
+          <span class="badge-dot"></span>
+          <span data-i18n="hero.kicker">Draft v0.1 · Open specification</span>
+          <span class="badge-arrow">→</span>
+        </a>
+        <h1 class="hero-heading" data-i18n="hero.title">Beyond pixels and <span class="hl">flat tools.</span></h1>
         <p class="hero-lead" data-i18n="hero.lead">
           AUTP is an open, transport-agnostic host contract that projects a live application into a revisioned semantic UI tree. Agents inspect hierarchy on demand and dispatch node-scoped actions with declared risk classes and optimistic concurrency checks.
         </p>
         <div class="hero-actions">
-          <a href="#workbench" class="btn-solid" data-i18n="hero.ctaCompiler">Open Live Compiler</a>
-          <a href="#sdks" class="btn-line" data-i18n="hero.ctaInstall">Install SDKs</a>
-          <a href="https://github.com/autp-protocol" target="_blank" rel="noopener" class="btn-text" data-i18n="hero.ctaOrg">autp-protocol on GitHub →</a>
+          <a href="#workbench" class="btn btn-primary" data-i18n="hero.ctaCompiler">Open Live Compiler</a>
+          <a href="#sdks" class="btn btn-ghost" data-i18n="hero.ctaInstall">Install SDKs</a>
         </div>
-      </div>
 
-      <div class="hero-right">
-        <div class="specimen">
-          <div class="specimen-head">
-            <span>wire-format / compact-dsl</span>
-            <span>rev=14</span>
+        <div class="window hero-window">
+          <div class="window-bar">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="window-title">compact-dsl · rev=14</span>
+            <span class="window-meta">~74 tok</span>
           </div>
           <pre class="specimen-code"><code><span class="t-head"># AUTP/0.1 rev=14</span>
 <span class="t-ref">[n1]</span> app#console <span class="t-str">"Release Console"</span>
@@ -80,108 +95,87 @@
   <span class="t-ref">[n5]</span> button#deploy <span class="t-str">"Deploy"</span> [activate<span class="t-warn">!confirm</span>]
   <span class="t-ref">[n6]</span> button#purge <span class="t-str">"Purge Cache"</span> [activate<span class="t-err">!destructive</span>]
   <span class="t-ref">[n7]</span> canvas#graph <span class="t-str">"Topology"</span> <span class="t-flag">*hasMore</span> [ui.capture]</code></pre>
-          <div class="specimen-foot">
+          <div class="window-foot">
             <span class="t-ok">ui.act([n3], "toggle", expectedRevision=14) → rev=15</span>
-            <span>~74 tok</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Summary Strip -->
+    <!-- Stats -->
     <section class="wrap">
-      <div class="stat-strip">
-        <div class="stat-cell">
+      <div class="stats">
+        <div class="stat">
           <div class="stat-num">92.7%</div>
           <div class="stat-cap" data-i18n="strip.s1">Pooled Desktop completion across 5 frontier models (vs. 53–60% baselines)</div>
         </div>
-        <div class="stat-cell">
+        <div class="stat">
           <div class="stat-num">86.7%</div>
           <div class="stat-cap" data-i18n="strip.s2">Unmodified Web completion with @autp/dom + local ui.capture</div>
         </div>
-        <div class="stat-cell">
+        <div class="stat">
           <div class="stat-num">2.8–3.3×</div>
           <div class="stat-cap" data-i18n="strip.s3">Pooled input token reduction vs. AXTree (up to 4.5× per model)</div>
         </div>
-        <div class="stat-cell">
+        <div class="stat">
           <div class="stat-num">L0 → L2</div>
           <div class="stat-cap" data-i18n="strip.s4">Incremental adoption from zero-edit HTML/ARIA to lazy providers</div>
         </div>
       </div>
     </section>
 
-    <!-- Specification Overview -->
+    <!-- Specification -->
     <section id="spec" class="section wrap">
-      <div class="section-grid-head">
-        <div class="section-index">01 / SPEC</div>
-        <div>
-          <h2 class="section-title" data-i18n="spec.title">Five primitives and three adoption tiers</h2>
-          <p class="section-sub" data-i18n="spec.sub">
-            Instead of coupling agents to screenshot coordinates, raw DOM dumps, or flat tool lists detached from UI state, AUTP defines a minimal host contract that maps onto MCP, JSON-RPC 2.0, or in-process bridges.
-          </p>
-        </div>
-      </div>
+      <header class="section-head">
+        <span class="eyebrow">01 · Spec</span>
+        <h2 class="section-title" data-i18n="spec.title">Five primitives and three adoption tiers</h2>
+        <p class="section-sub" data-i18n="spec.sub">
+          Instead of coupling agents to screenshot coordinates, raw DOM dumps, or flat tool lists detached from UI state, AUTP defines a minimal host contract that maps onto MCP, JSON-RPC 2.0, or in-process bridges.
+        </p>
+      </header>
 
-      <div class="two-col-spec">
-        <!-- Primitives Table -->
-        <div class="spec-block">
-          <h3 class="block-label" data-i18n="spec.primLabel">PROTOCOL PRIMITIVES</h3>
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th data-i18n="spec.thMethod">Method</th>
-                <th data-i18n="spec.thPurpose">Role</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><code>ui.capabilities</code></td>
-                <td data-i18n="spec.pCap">Negotiate protocol version, risk policy mode, and optional capture support.</td>
-              </tr>
-              <tr>
-                <td><code>ui.inspect</code></td>
-                <td data-i18n="spec.pInspect">Return the active semantic tree (Compact DSL or JSON) with current <code>rev</code> and lazy <code>*hasMore</code> markers.</td>
-              </tr>
-              <tr>
-                <td><code>ui.query</code></td>
-                <td data-i18n="spec.pQuery">Filter or drill into a specific subtree by node ref, kind, or text without dumping the full UI.</td>
-              </tr>
-              <tr>
-                <td><code>ui.act</code></td>
-                <td data-i18n="spec.pAct">Execute a declared node action guarded by <code>expectedRevision</code> and host risk policy (<code>read</code> / <code>reversible</code> / <code>confirm</code> / <code>destructive</code>).</td>
-              </tr>
-              <tr>
-                <td><code>ui.capture</code></td>
-                <td data-i18n="spec.pCapture">Optional node-scoped pixel capture for opaque <code>&lt;canvas&gt;</code> or WebGL regions only.</td>
-              </tr>
-            </tbody>
-          </table>
+      <div class="spec-grid">
+        <div class="card">
+          <h3 class="card-label" data-i18n="spec.primLabel">Protocol primitives</h3>
+          <ul class="prim-list">
+            <li><code>ui.capabilities</code><p data-i18n="spec.pCap">Negotiate protocol version, risk policy mode, and optional capture support.</p></li>
+            <li><code>ui.inspect</code><p data-i18n="spec.pInspect">Return the active semantic tree (Compact DSL or JSON) with current <code>rev</code> and lazy <code>*hasMore</code> markers.</p></li>
+            <li><code>ui.query</code><p data-i18n="spec.pQuery">Filter or drill into a specific subtree by node ref, kind, or text without dumping the full UI.</p></li>
+            <li><code>ui.act</code><p data-i18n="spec.pAct">Execute a declared node action guarded by <code>expectedRevision</code> and host risk policy (<code>read</code> / <code>reversible</code> / <code>confirm</code> / <code>destructive</code>).</p></li>
+            <li><code>ui.capture</code><p data-i18n="spec.pCapture">Optional node-scoped pixel capture for opaque <code>&lt;canvas&gt;</code> or WebGL regions only.</p></li>
+          </ul>
         </div>
 
-        <!-- Adoption Tiers + HTML Hints -->
-        <div class="spec-block">
-          <h3 class="block-label" data-i18n="spec.tierLabel">PROGRESSIVE ADOPTION</h3>
-          <dl class="tier-list">
-            <div class="tier-item">
-              <dt><code>Level 0</code> <span class="tier-pct">~85% UI</span></dt>
-              <dd data-i18n="spec.t0">Zero-framework HTML/ARIA compiler (<code>@autp/dom</code>). Discovers controls, labels, portals, and dialogs out of the box.</dd>
+        <div class="spec-side">
+          <div class="card">
+            <h3 class="card-label" data-i18n="spec.tierLabel">Progressive adoption</h3>
+            <div class="tier-list">
+              <div class="tier">
+                <div class="tier-head"><span class="tier-name">Level 0</span><span class="tier-pct">~85%</span></div>
+                <span class="tier-bar"><i style="width:85%"></i></span>
+                <p data-i18n="spec.t0">Zero-framework HTML/ARIA compiler (<code>@autp/dom</code>). Discovers controls, labels, portals, and dialogs out of the box.</p>
+              </div>
+              <div class="tier">
+                <div class="tier-head"><span class="tier-name">Level 1</span><span class="tier-pct">~10%</span></div>
+                <span class="tier-bar"><i style="width:10%"></i></span>
+                <p data-i18n="spec.t1">Declarative shell bindings for domain-specific commands, custom shortcuts, and explicit risk classes.</p>
+              </div>
+              <div class="tier">
+                <div class="tier-head"><span class="tier-name">Level 2</span><span class="tier-pct">~5%</span></div>
+                <span class="tier-bar"><i style="width:5%"></i></span>
+                <p data-i18n="spec.t2">Lazy non-DOM subtree providers for virtualized grids, editors, and selective <code>ui.capture</code> surfaces.</p>
+              </div>
             </div>
-            <div class="tier-item">
-              <dt><code>Level 1</code> <span class="tier-pct">~10% UI</span></dt>
-              <dd data-i18n="spec.t1">Declarative shell bindings for domain-specific commands, custom shortcuts, and explicit risk classes.</dd>
-            </div>
-            <div class="tier-item">
-              <dt><code>Level 2</code> <span class="tier-pct">~5% UI</span></dt>
-              <dd data-i18n="spec.t2">Lazy non-DOM subtree providers for virtualized grids, editors, and selective <code>ui.capture</code> surfaces.</dd>
-            </div>
-          </dl>
+          </div>
 
-          <h3 class="block-label mt-24" data-i18n="spec.attrLabel">ZERO-JS HTML ATTRIBUTES</h3>
-          <div class="attr-list">
-            <div><code>data-autp-id</code> <span data-i18n="spec.aId">Stable semantic node identifier</span></div>
-            <div><code>data-autp-risk</code> <span data-i18n="spec.aRisk">Declare confirm or destructive risk</span></div>
-            <div><code>data-autp-redact</code> <span data-i18n="spec.aRedact">Mask sensitive input values</span></div>
-            <div><code>data-autp-ignore</code> <span data-i18n="spec.aIgnore">Omit decorative DOM subtrees</span></div>
+          <div class="card">
+            <h3 class="card-label" data-i18n="spec.attrLabel">Zero-JS HTML attributes</h3>
+            <div class="attr-list">
+              <div><code>data-autp-id</code><span data-i18n="spec.aId">Stable semantic node identifier</span></div>
+              <div><code>data-autp-risk</code><span data-i18n="spec.aRisk">Declare confirm or destructive risk</span></div>
+              <div><code>data-autp-redact</code><span data-i18n="spec.aRedact">Mask sensitive input values</span></div>
+              <div><code>data-autp-ignore</code><span data-i18n="spec.aIgnore">Omit decorative DOM subtrees</span></div>
+            </div>
           </div>
         </div>
       </div>
@@ -189,15 +183,13 @@
 
     <!-- Live Compiler Workbench -->
     <section id="workbench" class="section wrap">
-      <div class="section-grid-head">
-        <div class="section-index">02 / LIVE COMPILER</div>
-        <div>
-          <h2 class="section-title" data-i18n="play.title">Interactive @autp/dom compiler</h2>
-          <p class="section-sub" data-i18n="play.desc">
-            Running the real <code>@autp/dom</code> browser bundle (<code>v0.1.0-alpha.2</code>) in this page. Modify controls on the left or dispatch protocol actions on the right to inspect live Compact DSL output, byte compression, revision checks, and policy gating.
-          </p>
-        </div>
-      </div>
+      <header class="section-head">
+        <span class="eyebrow">02 · Live compiler</span>
+        <h2 class="section-title" data-i18n="play.title">Interactive @autp/dom compiler</h2>
+        <p class="section-sub" data-i18n="play.desc">
+          Running the real <code>@autp/dom</code> browser bundle (<code>v0.1.0-alpha.2</code>) in this page. Modify controls on the left or dispatch protocol actions on the right to inspect live Compact DSL output, byte compression, revision checks, and policy gating.
+        </p>
+      </header>
 
       <div class="workbench">
         <!-- Left Pane: Live Host DOM -->
@@ -257,8 +249,8 @@
           <div class="wb-bar">
             <span class="wb-title" data-i18n="play.rightTitle">Compiled Compact DSL</span>
             <div class="wb-metrics">
-              <span id="pg-rev-pill" class="mono-tag">rev=1</span>
-              <span id="pg-ratio-pill" class="mono-tag mono-tag-accent">calculating…</span>
+              <span id="pg-rev-pill" class="pill">rev=1</span>
+              <span id="pg-ratio-pill" class="pill pill-accent">calculating…</span>
             </div>
           </div>
 
@@ -281,120 +273,120 @@
       </div>
     </section>
 
-    <!-- Benchmarks (Publication-grade Booktabs Table) -->
+    <!-- Benchmarks -->
     <section id="benchmarks" class="section wrap">
-      <div class="section-grid-head">
-        <div class="section-index">03 / BENCHMARKS</div>
-        <div>
-          <h2 class="section-title" data-i18n="bench.title">AUTP-Bench v0.1 evaluation</h2>
-          <p class="section-sub" data-i18n="bench.desc">
-            Interface-controlled evaluation over 90 deterministic tasks (60 multi-pane Desktop workbench tasks and 30 unmodified offline Web tasks) verified by state and DOM oracles.
-          </p>
-        </div>
-      </div>
+      <header class="section-head">
+        <span class="eyebrow">03 · Benchmarks</span>
+        <h2 class="section-title" data-i18n="bench.title">AUTP-Bench v0.1 evaluation</h2>
+        <p class="section-sub" data-i18n="bench.desc">
+          Interface-controlled evaluation over 90 deterministic tasks (60 multi-pane Desktop workbench tasks and 30 unmodified offline Web tasks) verified by state and DOM oracles.
+        </p>
+      </header>
 
-      <div class="bench-tables">
-        <!-- Frontier Comparison Table -->
-        <div class="table-wrap">
-          <div class="table-caption" data-i18n="bench.t1Cap">Table 1 · Pooled completion across 5 frontier models</div>
-          <table class="data-table num-table">
-            <thead>
-              <tr>
-                <th data-i18n="bench.thTrack">Track</th>
-                <th data-i18n="bench.thInterface">Interface</th>
-                <th class="num" data-i18n="bench.thSr">Success</th>
-                <th class="bar-col" aria-hidden="true"></th>
-                <th class="num" data-i18n="bench.thNotes">Tokens vs. AX</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr class="row-hi">
-                <td rowspan="4" class="track-cell" data-i18n="bench.deskCell">Desktop<br/><span class="t-muted">60 tasks</span></td>
-                <td><strong>AUTP</strong></td>
-                <td class="num"><strong>92.7%</strong></td>
-                <td class="bar-col"><span class="mbar"><i class="mbar-hi" style="width:92.7%"></i></span></td>
-                <td class="num"><strong>2.8× fewer</strong> <span class="t-muted">(up to 4.5×)</span></td>
-              </tr>
-              <tr>
-                <td>Vision CUA</td>
-                <td class="num">60.0%</td>
-                <td class="bar-col"><span class="mbar"><i style="width:60.0%"></i></span></td>
-                <td class="num t-muted">—</td>
-              </tr>
-              <tr>
-                <td>Flat MCP</td>
-                <td class="num">54.0%</td>
-                <td class="bar-col"><span class="mbar"><i style="width:54.0%"></i></span></td>
-                <td class="num t-muted">—</td>
-              </tr>
-              <tr class="group-end">
-                <td>Desktop AX</td>
-                <td class="num">53.0%</td>
-                <td class="bar-col"><span class="mbar"><i style="width:53.0%"></i></span></td>
-                <td class="num t-muted">1.0× (baseline)</td>
-              </tr>
-              <tr class="row-hi">
-                <td rowspan="4" class="track-cell" data-i18n="bench.webCell">Unmodified Web<br/><span class="t-muted">30 tasks</span></td>
-                <td><strong>AUTP + ui.capture</strong></td>
-                <td class="num"><strong>86.7%</strong></td>
-                <td class="bar-col"><span class="mbar"><i class="mbar-ok" style="width:86.7%"></i></span></td>
-                <td class="num"><strong>3.3× fewer</strong> <span class="t-muted">(up to 4.3×)</span></td>
-              </tr>
-              <tr>
-                <td>Vision CUA</td>
-                <td class="num">60.7%</td>
-                <td class="bar-col"><span class="mbar"><i style="width:60.7%"></i></span></td>
-                <td class="num t-muted">—</td>
-              </tr>
-              <tr>
-                <td>AUTP (Text-only)</td>
-                <td class="num">57.3%</td>
-                <td class="bar-col"><span class="mbar"><i style="width:57.3%"></i></span></td>
-                <td class="num t-muted">—</td>
-              </tr>
-              <tr>
-                <td>Chromium AX</td>
-                <td class="num">54.7%</td>
-                <td class="bar-col"><span class="mbar"><i style="width:54.7%"></i></span></td>
-                <td class="num t-muted">1.0× (baseline)</td>
-              </tr>
-            </tbody>
-          </table>
+      <div class="bench-grid">
+        <div class="card card-flush">
+          <div class="card-head" data-i18n="bench.t1Cap">Table 1 · Pooled completion across 5 frontier models</div>
+          <div class="table-wrap">
+            <table class="data-table num-table">
+              <thead>
+                <tr>
+                  <th data-i18n="bench.thTrack">Track</th>
+                  <th data-i18n="bench.thInterface">Interface</th>
+                  <th class="num" data-i18n="bench.thSr">Success</th>
+                  <th class="bar-col" aria-hidden="true"></th>
+                  <th class="num" data-i18n="bench.thNotes">Tokens vs. AX</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="row-hi">
+                  <td rowspan="4" class="track-cell" data-i18n="bench.deskCell">Desktop<br/><span class="t-muted">60 tasks</span></td>
+                  <td><strong>AUTP</strong></td>
+                  <td class="num"><strong>92.7%</strong></td>
+                  <td class="bar-col"><span class="mbar"><i class="mbar-hi" style="width:92.7%"></i></span></td>
+                  <td class="num"><strong>2.8× fewer</strong> <span class="t-muted">(up to 4.5×)</span></td>
+                </tr>
+                <tr>
+                  <td>Vision CUA</td>
+                  <td class="num">60.0%</td>
+                  <td class="bar-col"><span class="mbar"><i style="width:60.0%"></i></span></td>
+                  <td class="num t-muted">—</td>
+                </tr>
+                <tr>
+                  <td>Flat MCP</td>
+                  <td class="num">54.0%</td>
+                  <td class="bar-col"><span class="mbar"><i style="width:54.0%"></i></span></td>
+                  <td class="num t-muted">—</td>
+                </tr>
+                <tr class="group-end">
+                  <td>Desktop AX</td>
+                  <td class="num">53.0%</td>
+                  <td class="bar-col"><span class="mbar"><i style="width:53.0%"></i></span></td>
+                  <td class="num t-muted">1.0× (baseline)</td>
+                </tr>
+                <tr class="row-hi">
+                  <td rowspan="4" class="track-cell" data-i18n="bench.webCell">Unmodified Web<br/><span class="t-muted">30 tasks</span></td>
+                  <td><strong>AUTP + ui.capture</strong></td>
+                  <td class="num"><strong>86.7%</strong></td>
+                  <td class="bar-col"><span class="mbar"><i class="mbar-hi" style="width:86.7%"></i></span></td>
+                  <td class="num"><strong>3.3× fewer</strong> <span class="t-muted">(up to 4.3×)</span></td>
+                </tr>
+                <tr>
+                  <td>Vision CUA</td>
+                  <td class="num">60.7%</td>
+                  <td class="bar-col"><span class="mbar"><i style="width:60.7%"></i></span></td>
+                  <td class="num t-muted">—</td>
+                </tr>
+                <tr>
+                  <td>AUTP (Text-only)</td>
+                  <td class="num">57.3%</td>
+                  <td class="bar-col"><span class="mbar"><i style="width:57.3%"></i></span></td>
+                  <td class="num t-muted">—</td>
+                </tr>
+                <tr>
+                  <td>Chromium AX</td>
+                  <td class="num">54.7%</td>
+                  <td class="bar-col"><span class="mbar"><i style="width:54.7%"></i></span></td>
+                  <td class="num t-muted">1.0× (baseline)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
 
-        <!-- Adoption Tiers Table -->
-        <div class="table-wrap">
-          <div class="table-caption" data-i18n="bench.t2Cap">Table 2 · Cumulative adoption tiers (Local Qwen3.5-9B, 60 Desktop tasks)</div>
-          <table class="data-table num-table">
-            <thead>
-              <tr>
-                <th data-i18n="bench.thTier">Tier Configuration</th>
-                <th class="num" data-i18n="bench.thSolved">Solved</th>
-                <th class="num" data-i18n="bench.thSr">Success</th>
-                <th class="num" data-i18n="bench.thSteps">Mean Steps</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>Level 0 (DOM-only)</td>
-                <td class="num">18 / 60</td>
-                <td class="num">30.0%</td>
-                <td class="num">18.1</td>
-              </tr>
-              <tr>
-                <td>Level 0 + Level 1 (+ Shell bindings)</td>
-                <td class="num">36 / 60</td>
-                <td class="num">60.0%</td>
-                <td class="num">10.4</td>
-              </tr>
-              <tr class="row-hi">
-                <td><strong>Full (L0 + L1 + L2 Lazy Providers)</strong></td>
-                <td class="num"><strong>46 / 60</strong></td>
-                <td class="num"><strong>76.7%</strong></td>
-                <td class="num"><strong>8.2</strong></td>
-              </tr>
-            </tbody>
-          </table>
+        <div class="card card-flush">
+          <div class="card-head" data-i18n="bench.t2Cap">Table 2 · Cumulative adoption tiers (Local Qwen3.5-9B, 60 Desktop tasks)</div>
+          <div class="table-wrap">
+            <table class="data-table num-table">
+              <thead>
+                <tr>
+                  <th data-i18n="bench.thTier">Tier Configuration</th>
+                  <th class="num" data-i18n="bench.thSolved">Solved</th>
+                  <th class="num" data-i18n="bench.thSr">Success</th>
+                  <th class="num" data-i18n="bench.thSteps">Mean Steps</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Level 0 (DOM-only)</td>
+                  <td class="num">18 / 60</td>
+                  <td class="num">30.0%</td>
+                  <td class="num">18.1</td>
+                </tr>
+                <tr>
+                  <td>Level 0 + Level 1 (+ Shell bindings)</td>
+                  <td class="num">36 / 60</td>
+                  <td class="num">60.0%</td>
+                  <td class="num">10.4</td>
+                </tr>
+                <tr class="row-hi">
+                  <td><strong>Full (L0 + L1 + L2 Lazy Providers)</strong></td>
+                  <td class="num"><strong>46 / 60</strong></td>
+                  <td class="num"><strong>76.7%</strong></td>
+                  <td class="num"><strong>8.2</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
           <p class="table-note" data-i18n="bench.provenance">
             Source: AUTP-Bench v0.1 frozen suite (<code>paper/core/arxiv-v1</code>). Per-model frontier Desktop success reaches up to 96.7%.
           </p>
@@ -404,20 +396,18 @@
 
     <!-- SDKs -->
     <section id="sdks" class="section wrap">
-      <div class="section-grid-head">
-        <div class="section-index">04 / SDKS</div>
-        <div>
-          <h2 class="section-title" data-i18n="sdk.title">TypeScript, Python, and Rust implementations</h2>
-          <p class="section-sub" data-i18n="sdk.sub">
-            Zero-dependency core packages sharing the canonical JSON Schema (<code>ui-tree.schema.json</code>), Compact DSL serializer, tree diff, and risk policy engine.
-          </p>
-        </div>
-      </div>
+      <header class="section-head">
+        <span class="eyebrow">04 · SDKs</span>
+        <h2 class="section-title" data-i18n="sdk.title">TypeScript, Python, and Rust implementations</h2>
+        <p class="section-sub" data-i18n="sdk.sub">
+          Zero-dependency core packages sharing the canonical JSON Schema (<code>ui-tree.schema.json</code>), Compact DSL serializer, tree diff, and risk policy engine.
+        </p>
+      </header>
 
       <div class="sdk-box">
-        <div class="sdk-bar" role="tablist">
-          <div class="sdk-tabs">
-            <button type="button" class="sdk-tab active" role="tab" aria-selected="true" data-tab="ts">TypeScript / JS</button>
+        <div class="sdk-bar">
+          <div class="sdk-tabs" role="tablist">
+            <button type="button" class="sdk-tab active" role="tab" aria-selected="true" data-tab="ts">TypeScript</button>
             <button type="button" class="sdk-tab" role="tab" aria-selected="false" data-tab="py">Python</button>
             <button type="button" class="sdk-tab" role="tab" aria-selected="false" data-tab="rs">Rust</button>
           </div>
@@ -426,7 +416,7 @@
 
         <div class="sdk-pane active" data-pane="ts">
           <div class="cmd-row">
-            <code>npm install @autp/protocol @autp/dom</code>
+            <code><span class="t-muted">$</span> npm install @autp/protocol @autp/dom</code>
             <button type="button" class="copy-btn" data-copy="npm install @autp/protocol @autp/dom" data-i18n="common.copy">Copy</button>
           </div>
           <pre class="sdk-code"><code><span class="t-kw">import</span> { indexAndPruneUiTree, renderUiTreeCompact } <span class="t-kw">from</span> <span class="t-str">'@autp/protocol'</span>;
@@ -440,7 +430,7 @@ console.log(text);</code></pre>
 
         <div class="sdk-pane" data-pane="py">
           <div class="cmd-row">
-            <code>pip install --pre autp</code>
+            <code><span class="t-muted">$</span> pip install --pre autp</code>
             <button type="button" class="copy-btn" data-copy="pip install --pre autp" data-i18n="common.copy">Copy</button>
           </div>
           <pre class="sdk-code"><code><span class="t-kw">from</span> autp <span class="t-kw">import</span> UiTreeNode, UiActionDescriptor, index_and_prune_ui_tree, render_ui_tree_compact
@@ -457,7 +447,7 @@ print(render_ui_tree_compact(indexed.root, revision=1).text)</code></pre>
 
         <div class="sdk-pane" data-pane="rs">
           <div class="cmd-row">
-            <code>cargo add autp@0.1.0-alpha.1</code>
+            <code><span class="t-muted">$</span> cargo add autp@0.1.0-alpha.1</code>
             <button type="button" class="copy-btn" data-copy="cargo add autp@0.1.0-alpha.1" data-i18n="common.copy">Copy</button>
           </div>
           <pre class="sdk-code"><code><span class="t-kw">use</span> autp::{index_and_prune_ui_tree, render_ui_tree_compact, UiTreeNode};
@@ -471,35 +461,28 @@ println!(<span class="t-str">"{}"</span>, render_ui_tree_compact(&amp;indexed.ro
 
     <!-- Repositories & Paper -->
     <section id="paper" class="section wrap">
-      <div class="section-grid-head">
-        <div class="section-index">05 / ECOSYSTEM</div>
-        <div>
-          <h2 class="section-title" data-i18n="eco.title">Repositories and publication</h2>
-        </div>
-      </div>
+      <header class="section-head">
+        <span class="eyebrow">05 · Ecosystem</span>
+        <h2 class="section-title" data-i18n="eco.title">Repositories and publication</h2>
+      </header>
 
-      <div class="index-list">
-        <a href="https://github.com/autp-protocol/autp" target="_blank" rel="noopener" class="index-row">
-          <span class="index-key">autp-protocol/autp</span>
-          <span class="index-desc" data-i18n="eco.autpDesc">AUTP v0.1 specification (EN/ZH), JSON Schema, @autp/dom compiler, and TypeScript, Python, and Rust SDKs.</span>
-          <span class="index-arrow">↗</span>
+      <div class="eco-grid">
+        <a href="https://github.com/autp-protocol/autp" target="_blank" rel="noopener" class="card eco-card">
+          <div class="eco-top"><span class="eco-key">autp-protocol/autp</span><span class="eco-arrow">↗</span></div>
+          <p data-i18n="eco.autpDesc">AUTP v0.1 specification (EN/ZH), JSON Schema, @autp/dom compiler, and TypeScript, Python, and Rust SDKs.</p>
         </a>
-        <a href="https://github.com/autp-protocol/autp-bench" target="_blank" rel="noopener" class="index-row">
-          <span class="index-key">autp-protocol/autp-bench</span>
-          <span class="index-desc" data-i18n="eco.benchDesc">90-task interface-controlled Desktop and Web benchmark suite, deterministic oracles, and publication snapshots.</span>
-          <span class="index-arrow">↗</span>
+        <a href="https://github.com/autp-protocol/autp-bench" target="_blank" rel="noopener" class="card eco-card">
+          <div class="eco-top"><span class="eco-key">autp-protocol/autp-bench</span><span class="eco-arrow">↗</span></div>
+          <p data-i18n="eco.benchDesc">90-task interface-controlled Desktop and Web benchmark suite, deterministic oracles, and publication snapshots.</p>
         </a>
-        <a href="https://github.com/Dramwig/Tano" target="_blank" rel="noopener" class="index-row">
-          <span class="index-key">Dramwig/Tano</span>
-          <span class="index-desc" data-i18n="eco.tanoDesc">Reference multi-pane desktop workbench implementing Level 0–2 AUTP adoption for the Desktop track.</span>
-          <span class="index-arrow">↗</span>
+        <a href="https://github.com/Dramwig/Tano" target="_blank" rel="noopener" class="card eco-card">
+          <div class="eco-top"><span class="eco-key">Dramwig/Tano</span><span class="eco-arrow">↗</span></div>
+          <p data-i18n="eco.tanoDesc">Reference multi-pane desktop workbench implementing Level 0–2 AUTP adoption for the Desktop track.</p>
         </a>
-        <div class="index-row index-row-static">
-          <span class="index-key">arXiv Preprint (2026)</span>
-          <span class="index-desc">
-            <strong>AUTP: A Semantic UI Tree Protocol and Controlled Benchmark for GUI Agents</strong>
-            <span class="paper-authors">Zixi Wang, Yubo Huang, Ruiyuan Hou, Jingzehua Xu</span>
-          </span>
+        <div class="card eco-card eco-paper">
+          <div class="eco-top"><span class="eco-key">arXiv Preprint · 2026</span></div>
+          <p class="paper-title">AUTP: A Semantic UI Tree Protocol and Controlled Benchmark for GUI Agents</p>
+          <p class="paper-authors">Zixi Wang, Yubo Huang, Ruiyuan Hou, Jingzehua Xu</p>
           <button type="button" class="copy-btn" id="copy-bibtex-btn" data-i18n="eco.copyBib">BibTeX</button>
         </div>
       </div>
@@ -509,8 +492,7 @@ println!(<span class="t-str">"{}"</span>, render_ui_tree_compact(&amp;indexed.ro
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <div class="footer-left">
-        <span>AUTP · Agent UI Tree Protocol</span>
-        <span class="sep">·</span>
+        <span class="footer-brand">AUTP · Agent UI Tree Protocol</span>
         <span data-i18n="footer.license">Code &amp; Schema: MIT OR Apache-2.0 · Spec: OWFa 1.0</span>
       </div>
       <div class="footer-right">
