@@ -8,8 +8,8 @@
       'nav.benchmarks': 'Benchmarks',
       'nav.sdks': 'SDKs',
       'nav.paper': 'Paper',
-      'hero.kicker': 'AGENT UI TREE PROTOCOL · DRAFT v0.1 · OWFa 1.0 / MIT / APACHE-2.0',
-      'hero.title': 'Beyond pixels and flat tools.',
+      'hero.kicker': 'Draft v0.1 · Open specification',
+      'hero.title': 'Beyond pixels and <span class="hl">flat tools.</span>',
       'hero.lead':
         'AUTP is an open, transport-agnostic host contract that projects a live application into a revisioned semantic UI tree. Agents inspect hierarchy on demand and dispatch node-scoped actions with declared risk classes and optimistic concurrency checks.',
       'hero.ctaCompiler': 'Open Live Compiler',
@@ -22,7 +22,7 @@
       'spec.title': 'Five primitives and three adoption tiers',
       'spec.sub':
         'Instead of coupling agents to screenshot coordinates, raw DOM dumps, or flat tool lists detached from UI state, AUTP defines a minimal host contract that maps onto MCP, JSON-RPC 2.0, or in-process bridges.',
-      'spec.primLabel': 'PROTOCOL PRIMITIVES',
+      'spec.primLabel': 'Protocol primitives',
       'spec.thMethod': 'Method',
       'spec.thPurpose': 'Role',
       'spec.pCap': 'Negotiate protocol version, risk policy mode, and optional capture support.',
@@ -30,11 +30,11 @@
       'spec.pQuery': 'Filter or drill into a specific subtree by node ref, kind, or text without dumping the full UI.',
       'spec.pAct': 'Execute a declared node action guarded by <code>expectedRevision</code> and host risk policy (<code>read</code> / <code>reversible</code> / <code>confirm</code> / <code>destructive</code>).',
       'spec.pCapture': 'Optional node-scoped pixel capture for opaque <code>&lt;canvas&gt;</code> or WebGL regions only.',
-      'spec.tierLabel': 'PROGRESSIVE ADOPTION',
+      'spec.tierLabel': 'Progressive adoption',
       'spec.t0': 'Zero-framework HTML/ARIA compiler (<code>@autp/dom</code>). Discovers controls, labels, portals, and dialogs out of the box.',
       'spec.t1': 'Declarative shell bindings for domain-specific commands, custom shortcuts, and explicit risk classes.',
       'spec.t2': 'Lazy non-DOM subtree providers for virtualized grids, editors, and selective <code>ui.capture</code> surfaces.',
-      'spec.attrLabel': 'ZERO-JS HTML ATTRIBUTES',
+      'spec.attrLabel': 'Zero-JS HTML attributes',
       'spec.aId': 'Stable semantic node identifier',
       'spec.aRisk': 'Declare confirm or destructive risk',
       'spec.aRedact': 'Mask sensitive input values',
@@ -88,8 +88,8 @@
       'nav.benchmarks': '基准评测',
       'nav.sdks': 'SDK',
       'nav.paper': '论文',
-      'hero.kicker': 'AGENT UI TREE PROTOCOL · v0.1 草案 · OWFa 1.0 / MIT / APACHE-2.0',
-      'hero.title': '超越像素与扁平工具。',
+      'hero.kicker': 'v0.1 草案 · 开放协议规范',
+      'hero.title': '超越像素与<span class="hl">扁平工具。</span>',
       'hero.lead':
         'AUTP 是一套开放、传输无关的宿主协议，将实时应用投影为带版本号的语义界面树。Agent 可按需感知层级结构，并在风险分级与乐观并发校验下执行节点级语义动作。',
       'hero.ctaCompiler': '打开实时编译器',
@@ -183,6 +183,19 @@
   });
 
   applyLanguage(currentLang);
+
+  // Theme
+  document.getElementById('theme-toggle')?.addEventListener('click', () => {
+    const next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', next);
+    localStorage.setItem('autp-theme', next);
+  });
+
+  // Header shadow on scroll
+  const header = document.querySelector('.site-header');
+  const onScroll = () => header?.classList.toggle('scrolled', window.scrollY > 8);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
 
   // SDK Tabs
   const REGISTRY_META = {
