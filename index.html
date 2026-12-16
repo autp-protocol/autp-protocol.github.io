@@ -10,12 +10,23 @@
   <meta property="og:image" content="https://autp-protocol.github.io/assets/autp-avatar-dark.png" />
   <meta property="og:type" content="website" />
   <meta name="color-scheme" content="dark light" />
-  <link rel="icon" type="image/svg+xml" href="assets/autp-logo-dark.svg" />
+  <link rel="icon" href="favicon.ico" sizes="32x32" />
+  <link id="site-favicon" rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="alternate icon" type="image/png" sizes="32x32" href="assets/favicon-light-32.png" media="(prefers-color-scheme: light)" />
+  <link rel="alternate icon" type="image/png" sizes="32x32" href="assets/favicon-dark-32.png" media="(prefers-color-scheme: dark)" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
   <script>
     (function () {
+      var mq = window.matchMedia('(prefers-color-scheme: light)');
       var t = localStorage.getItem('autp-theme');
-      if (!t) t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      if (!t) t = mq.matches ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', t);
+      if (mq.addEventListener) {
+        mq.addEventListener('change', function (e) {
+          var el = document.getElementById('site-favicon');
+          if (el) el.setAttribute('href', e.matches ? 'assets/favicon-light.svg' : 'assets/favicon-dark.svg');
+        });
+      }
     })();
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
